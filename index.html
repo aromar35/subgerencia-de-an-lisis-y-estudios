@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>EsSalud - Sub Gerencia de Análisis y Estudios</title>
+    <style>
+        /* ============================================
+           ESTILOS PROFESIONALES INSTITUCIONALES
+           VERSIÓN CON RESPONSIVE MEJORADO
+           ============================================ */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Poppins', Arial, sans-serif;
+            background-color: #f5f7fb;
+            color: #1e293b;
+            line-height: 1.5;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            background-color: #0a2b3e;
+            color: white;
+            padding: 10px 0;
+            font-size: 0.8rem;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .top-contact {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .top-contact span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 15px 40px;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            background: #003366;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 1.8rem;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            color: #003366;
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            font-size: 0.7rem;
+            color: #5a6e7c;
+            letter-spacing: 1px;
+        }
+
+        /* Menú hamburguesa para móvil */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #003366;
+            padding: 5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        nav a {
+            color: #1e293b;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            padding: 8px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #003366;
+            border-bottom-color: #003366;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, #e8f0fe 0%, #d4e4fc 100%);
+            padding: 60px 0;
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .hero-content {
+            text-align: center;
+        }
+
+        .hero-content h2 {
+            font-size: 2.2rem;
+            color: #003366;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #334155;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: #003366;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+
+        /* ===== INDICADORES SECTION ===== */
+        .indicators {
+            padding: 60px 0;
+            background-color: #ffffff;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            color: #003366;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: #5a6e7c;
+            font-size: 1rem;
+        }
+
+        .indicators-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .indicator-card {
+            background: #ffffff;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #e9eef3;
+        }
+
+        .indicator-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .indicator-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .indicator-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #003366;
+            margin-bottom: 8px;
+        }
+
+        .indicator-label {
+            font-size: 0.9rem;
+            color: #5a6e7c;
+            font-weight: 500;
+        }
+
+        .indicator-date {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+
+        /* ===== SERVICIOS SECTION ===== */
+        .services {
+            padding: 60px 0;
+            background-color: #f8fafc;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            border: 1px solid #e9eef3;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+        }
+
+        .service-icon {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            color: #003366;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .service-card p {
+            color: #5a6e7c;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .btn-link {
+            color: #003366;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: gap 0.3s;
+        }
+
+        .btn-link:hover {
+            gap: 12px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #0a2b3e;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #6c9ebf;
+        }
+
+        .footer-col p, .footer-col address {
+            margin-bottom: 12px;
+            opacity: 0.85;
+            font-size: 0.85rem;
+            font-style: normal;
+            line-height: 1.5;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.85;
+            transition: opacity 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .footer-col a:hover {
+            opacity: 1;
+            color: #6c9ebf;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+
+        /* ===== RESPONSIVE MEJORADO ===== */
+        @media (max-width: 1024px) {
+            .indicators-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            
+            .container {
+                padding: 0 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            /* Menú hamburguesa */
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 0;
+                background: white;
+                padding: 15px 0;
+                border-top: 1px solid #e9eef3;
+                margin-top: 10px;
+            }
+            
+            nav.show {
+                display: flex;
+            }
+            
+            nav a {
+                padding: 12px 0;
+                text-align: center;
+                border-bottom: none;
+            }
+            
+            nav a:hover,
+            nav a.active {
+                background-color: #e8f0fe;
+                border-radius: 8px;
+            }
+            
+            header .container {
+                flex-wrap: wrap;
+                padding: 12px 20px;
+            }
+            
+            .logo {
+                flex: 1;
+            }
+            
+            .hero {
+                padding: 40px 0;
+            }
+            
+            .hero-content h2 {
+                font-size: 1.6rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+                padding: 0 15px;
+            }
+            
+            .indicators-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 35px;
+            }
+            
+            .top-bar .container {
+                flex-direction: column;
+                text-align: center;
+                gap: 8px;
+            }
+            
+            .top-contact {
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+            
+            .indicator-value {
+                font-size: 2rem;
+            }
+            
+            .service-card {
+                padding: 25px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero {
+                padding: 30px 0;
+            }
+            
+            .hero-content h2 {
+                font-size: 1.3rem;
+            }
+            
+            .hero-content p {
+                font-size: 0.9rem;
+            }
+            
+            .hero-badge {
+                font-size: 0.7rem;
+            }
+            
+            .section-header h2 {
+                font-size: 1.3rem;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.2rem;
+            }
+            
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.4rem;
+            }
+            
+            .indicator-card {
+                padding: 20px 15px;
+            }
+            
+            .indicator-value {
+                font-size: 1.6rem;
+            }
+            
+            .service-card h3 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA SUPERIOR -->
+    <div class="top-bar">
+        <div class="container">
+            <div>🏥 Seguro Social de Salud del Perú - EsSalud</div>
+            <div class="top-contact">
+                <span>📍 Jr. Domingo Cueto 120, Jesús María, Lima</span>
+                <span>📞 (01) 411-8000</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER PRINCIPAL CON MENÚ HAMBURGUESA -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">🏥</div>
+                <div class="logo-text">
+                    <h1>EsSalud</h1>
+                    <p>SUB GERENCIA DE ANÁLISIS Y ESTUDIOS</p>
+                </div>
+            </div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menú">☰</button>
+            <nav id="mainNav">
+                <a href="index.html" class="active">Inicio</a>
+                <a href="noticias.html">Noticias</a>
+                <a href="documentos.html">Documentos</a>
+                <a href="#" id="loginBtn">Acceso</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge">Sub Gerencia de Análisis y Estudios</span>
+                <h2>Análisis, investigación y estudios estratégicos para la toma de decisiones</h2>
+                <p>Generamos información especializada, estudios técnicos y análisis de datos para el fortalecimiento de la gestión institucional de EsSalud.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INDICADORES - ESSALUD EN CIFRAS (DINÁMICOS) -->
+    <section class="indicators">
+        <div class="container">
+            <div class="section-header">
+                <h2>EsSalud en Cifras</h2>
+                <p>Principales indicadores de gestión — <span id="currentDate">Febrero 2026</span></p>
+            </div>
+            <div class="indicators-grid" id="indicatorsGrid">
+                <!-- Los indicadores se cargarán dinámicamente con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS INSTITUCIONALES -->
+    <section class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Servicios de Análisis y Estudios</h2>
+                <p>Acceda a la información especializada y herramientas de análisis</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>Estudios Estadísticos</h3>
+                    <p>Análisis de datos, estadísticas institucionales y reportes sectoriales para la toma de decisiones.</p>
+                    <a href="#" class="btn-link">Conocer más →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📈</div>
+                    <h3>Investigación y Análisis</h3>
+                    <p>Estudios técnicos, investigaciones aplicadas y análisis de tendencias en salud.</p>
+                    <a href="#" class="btn-link">Conocer más →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📋</div>
+                    <h3>Informes Especializados</h3>
+                    <p>Reportes de gestión, documentos técnicos y publicaciones institucionales.</p>
+                    <a href="#" class="btn-link">Conocer más →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>EsSalud - Sub Gerencia de Análisis y Estudios</h4>
+                    <p>Unidad especializada en análisis de datos, estudios técnicos e investigación institucional.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Enlaces de interés</h4>
+                    <ul>
+                        <li><a href="#">Portal de Transparencia</a></li>
+                        <li><a href="#">Publicaciones y Estudios</a></li>
+                        <li><a href="#">Estadísticas Institucionales</a></li>
+                        <li><a href="#">Informes de Gestión</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <address>
+                        📍 Jr. Domingo Cueto 120, Jesús María, Lima<br>
+                        📞 Central telefónica: (01) 411-8000<br>
+                        ✉️ analisis.estudios@essalud.gob.pe
+                    </address>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EsSalud - Seguro Social de Salud del Perú. Todos los derechos reservados.</p>
+                <p>Sub Gerencia de Análisis y Estudios | Información para la toma de decisiones</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================
+        // DATOS DINÁMICOS - INDICADORES
+        // ============================================
+        
+        const indicatorsData = [
+            { icon: "👥", value: "12.4M", label: "Asegurados activos", description: "Asegurados regulares y titulares" },
+            { icon: "📈", value: "94.5%", label: "Ejecución presupuestal", description: "Avance al primer trimestre" },
+            { icon: "🏥", value: "42", label: "Proyectos de inversión", description: "En ejecución y programados" },
+            { icon: "🏨", value: "387", label: "Centros asistenciales", description: "A nivel nacional" }
+        ];
+
+        function renderIndicators() {
+            const grid = document.getElementById('indicatorsGrid');
+            if (!grid) return;
+            grid.innerHTML = indicatorsData.map(indicator => `
+                <div class="indicator-card">
+                    <div class="indicator-icon">${indicator.icon}</div>
+                    <div class="indicator-value">${indicator.value}</div>
+                    <div class="indicator-label">${indicator.label}</div>
+                    <div class="indicator-date">${indicator.description}</div>
+                </div>
+            `).join('');
+        }
+
+        function updateCurrentDate() {
+            const dateSpan = document.getElementById('currentDate');
+            if (dateSpan) {
+                const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+                const now = new Date();
+                dateSpan.textContent = `${months[now.getMonth()]} ${now.getFullYear()}`;
+            }
+        }
+
+        // Menú hamburguesa
+        function setupMobileMenu() {
+            const menuToggle = document.getElementById('menuToggle');
+            const mainNav = document.getElementById('mainNav');
+            
+            if (menuToggle && mainNav) {
+                menuToggle.addEventListener('click', () => {
+                    mainNav.classList.toggle('show');
+                });
+                
+                // Cerrar menú al hacer clic en un enlace
+                const navLinks = mainNav.querySelectorAll('a');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mainNav.classList.remove('show');
+                    });
+                });
+            }
+        }
+
+        function setupLoginButton() {
+            const loginBtn = document.getElementById('loginBtn');
+            if (loginBtn) {
+                loginBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    alert('🔐 ACCESO INSTITUCIONAL\n\nPor favor, ingrese con sus credenciales corporativas.');
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderIndicators();
+            updateCurrentDate();
+            setupMobileMenu();
+            setupLoginButton();
+            console.log('%c🏥 EsSalud - Sub Gerencia de Análisis y Estudios', 'color: #003366; font-size: 14px; font-weight: bold;');
+        });
+    </script>
+
+</body>
+</html>
